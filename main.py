@@ -33,3 +33,36 @@ if count == 0:
         data
     )
     con.commit()
+ 
+print("Все записи:")
+for row in con.execute("SELECT * FROM olympiads ORDER BY id").fetchall():
+    print(row)
+ 
+chosen_category = "Математика"
+print("\nКатегория «Математика»:")
+for row in con.execute(
+    "SELECT * FROM olympiads WHERE category = ?", (chosen_category,)
+).fetchall():
+    print(row)
+ 
+limit = 8
+print("\nФильтр: класс больше 8:")
+for row in con.execute(
+    "SELECT * FROM olympiads WHERE value > ?", (limit,)
+).fetchall():
+    print(row)
+ 
+print("\nСортировка по классу (ASC):")
+for row in con.execute(
+    "SELECT * FROM olympiads ORDER BY value ASC, id ASC"
+).fetchall():
+    print(row)
+ 
+record_id = 3
+new_value = 9
+con.execute(
+    "UPDATE olympiads SET value = ? WHERE id = ?", (new_value, record_id)
+)
+con.commit()
+print("\nПосле изменения:")
+print(con.execute(
