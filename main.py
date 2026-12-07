@@ -65,4 +65,14 @@ con.execute(
 )
 con.commit()
 print("\nПосле изменения:")
-print(con.execute(
+print(con.execute(   "SELECT * FROM olympiads WHERE id = ?", (record_id,)
+).fetchone())
+ 
+record_id = 6
+con.execute("DELETE FROM olympiads WHERE id = ?", (record_id,))
+con.commit()
+print("\nПосле удаления:")
+for row in con.execute("SELECT * FROM olympiads ORDER BY id"):
+    print(row)
+ 
+con.close()
